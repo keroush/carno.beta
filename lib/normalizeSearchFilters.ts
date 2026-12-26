@@ -43,6 +43,12 @@ function unwrapArray<T>(value: unknown): T[] {
   return [];
 }
 
+/** search/listings accepts `most_viewed`, but the documented `sort_options` list omits it. */
+function withMostViewed(options: CodedOption<SortOptionValue>[]): CodedOption<SortOptionValue>[] {
+  if (options.length === 0 || options.some((option) => option.value === "most_viewed")) return options;
+  return [...options, { value: "most_viewed", label: "پربازدیدترین" }];
+}
+
 export function normalizeSearchFiltersResponse(raw: unknown): NormalizedSearchFilters {
   const source = (raw ?? {}) as Partial<Record<keyof SearchFiltersResponse, unknown>>;
 
@@ -55,6 +61,6 @@ export function normalizeSearchFiltersResponse(raw: unknown): NormalizedSearchFi
     bodyTypes: unwrapArray<BodyTypeOption>(source.body_types),
     usageTypes: unwrapArray<CodedOption<SearchUsageType>>(source.usage_types),
     saleTypes: unwrapArray<CodedOption<SearchSaleType>>(source.sale_types),
-    sortOptions: unwrapArray<CodedOption<SortOptionValue>>(source.sort_options),
+    sortOptions: withMostViewed(unwrapArray<CodedOption<SortOptionValue>>(source.sort_options)),
   };
 }

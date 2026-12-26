@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarIcon, PinIcon } from "@/components/CardMetaIcons";
-import { formatPriceToman, formatRelativeTime, toPersianDigits } from "@/lib/persianNumber";
+import { priceText, formatRelativeTime, toPersianDigits } from "@/lib/persianNumber";
+import { mediaUrl } from "@/lib/media";
 import type { SavedListingEntry } from "@/types/userPanel";
 
 interface SavedAdCardProps {
@@ -21,7 +22,9 @@ export function SavedAdCard({ entry, onRemove, isRemoving }: SavedAdCardProps) {
       }`}
     >
       <div className="relative h-40 w-full flex-shrink-0 overflow-hidden bg-stone-100 sm:h-auto sm:w-44">
-        <Image src={listing.cover_image} alt={listing.title} fill sizes="(min-width: 640px) 176px, 100vw" className="object-cover" />
+        {listing.cover_image && (
+          <Image src={mediaUrl(listing.cover_image)} alt={listing.title} fill sizes="(min-width: 640px) 176px, 100vw" className="object-cover" />
+        )}
         {!isAvailable && (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-stone-700 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm">
             دیگر در دسترس نیست
@@ -32,7 +35,7 @@ export function SavedAdCard({ entry, onRemove, isRemoving }: SavedAdCardProps) {
         <div>
           <div className="mb-1.5 flex items-start justify-between gap-2">
             <h3 className="text-sm font-bold text-stone-800 sm:text-base">{listing.title}</h3>
-            <span className="whitespace-nowrap text-sm font-black text-orange">{formatPriceToman(listing.price)}</span>
+            <span className="whitespace-nowrap text-sm font-black text-orange">{priceText(listing.price)}</span>
           </div>
           <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-400">
             <span className="flex items-center gap-1">

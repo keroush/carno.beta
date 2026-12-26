@@ -11,7 +11,7 @@ const API_BASE_URL = process.env.API_BASE_URL ?? "https://auto-gallery.amlakemoo
 
 /**
  * `token` is always optional here — every endpoint in this file is public.
- * But `search/listings` and `search/hero` both read an optional Authorization
+ * But `search/listings` reads an optional Authorization
  * header to populate `is_saved` accurately for a logged-in caller; omitting
  * it just means `is_saved` comes back `false` for every item, per the doc.
  */
@@ -51,6 +51,8 @@ function buildQueryString(query: SearchListingsQuery): string {
     if (value !== undefined) params.set(key, String(value));
   };
 
+  appendScalar("q", query.q);
+  appendScalar("tier", query.tier);
   appendArray("brands", query.brands);
   appendArray("models", query.models);
   appendScalar("province_id", query.province_id);
@@ -78,11 +80,6 @@ export function getSearchFilters(): Promise<SearchFiltersResponse> {
 export function getSearchListings(query: SearchListingsQuery, token?: string): Promise<SearchListingsResponse> {
   const qs = buildQueryString(query);
   return callApi(`/search/listings${qs ? `?${qs}` : ""}`, token);
-}
-
-export function getSearchHero(q: string, page = 1, perPage = 20, token?: string): Promise<SearchListingsResponse> {
-  const params = new URLSearchParams({ q, page: String(page), per_page: String(perPage) });
-  return callApi(`/search/hero?${params.toString()}`, token);
 }
 
 /** Autocomplete search *terms* (not listings) — GET /api/search/suggestions. Wired up in a later part. */

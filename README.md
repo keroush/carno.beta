@@ -518,3 +518,11 @@ and `/api/auth/me` both reflect the logged-in profile → logout clears it). Poi
 - The carousel is a hand-rolled flex/translate implementation (no Swiper dependency,
   since the original tech-stack brief only calls for Swiper "if used" for carousels —
   happy to swap in `swiper/react` if you'd rather have its touch/pagination features).
+
+## API sync with the backend doc (49 endpoints)
+
+- Home page latest ads, suggested ads (4 tabs), popular brands and body types now come from `/landing/*`.
+- New pages: `/brands` and `/brands/[slug]`.
+- `/listings` uses `search/listings` for `q` and `tier`; `search/hero` is no longer called.
+- Contact phone/address come from `/contact`.
+- Upload paths are resolved with `lib/media.ts` (`NEXT_PUBLIC_MEDIA_ORIGIN` overrides the backend origin).

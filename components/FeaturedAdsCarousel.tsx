@@ -4,17 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ListingCard } from "@/components/ListingCard";
 import { ShowAllCard } from "@/components/ShowAllCard";
 import { useDragCarousel } from "@/components/useDragCarousel";
-import type { AdCategoryTab, CarListing } from "@/types/listing";
+import type { AdCategoryTab } from "@/types/listing";
+import type { ListingCardData } from "@/types/listingCard";
 
 interface FeaturedAdsCarouselProps {
-  adsByTab: Record<AdCategoryTab, CarListing[]>;
+  adsByTab: Record<AdCategoryTab, ListingCardData[]>;
 }
 
-const CATEGORY_TO_SORT: Record<AdCategoryTab, string> = {
-  new: "newest",
-  popular: "newest",
-  economy: "price_asc",
-  luxury: "price_desc",
+const SHOW_ALL_QUERY: Record<AdCategoryTab, string> = {
+  new: "sort=newest",
+  popular: "sort=most_viewed",
+  economy: "tier=economic",
+  luxury: "tier=luxury",
 };
 
 const tabDefs: { id: AdCategoryTab; label: string }[] = [
@@ -147,7 +148,7 @@ export function FeaturedAdsCarousel({ adsByTab }: FeaturedAdsCarouselProps) {
               </div>
             ))}
             <div className={`${SLIDE_BASIS} px-2 sm:px-2.5`}>
-              <ShowAllCard href={`/listings?sort=${CATEGORY_TO_SORT[activeTab]}`} />
+              <ShowAllCard href={`/listings?${SHOW_ALL_QUERY[activeTab]}`} />
             </div>
           </div>
         </div>

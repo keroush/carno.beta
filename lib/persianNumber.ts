@@ -38,3 +38,8 @@ export function formatRelativeTime(isoDate: string): string {
   if (diffDays < 365) return `${toPersianDigits(Math.floor(diffDays / 30))} ماه پیش`;
   return `${toPersianDigits(Math.floor(diffDays / 365))} سال پیش`;
 }
+
+/** Negotiable ads come with `price: null`. */
+export function priceText(price: number | null, saleTypeLabel?: string): string {
+  return price === null ? (saleTypeLabel ?? "توافقی") : formatPriceToman(price);
+}

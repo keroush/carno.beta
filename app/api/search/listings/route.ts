@@ -21,7 +21,12 @@ function getInt(searchParams: URLSearchParams, key: string): number | undefined 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
+  const q = searchParams.get("q")?.trim();
+  const tier = searchParams.get("tier");
+
   const query: SearchListingsQuery = {
+    q: q && q.length >= 2 ? q : undefined,
+    tier: tier === "economic" || tier === "luxury" ? tier : undefined,
     brands: getIntArray(searchParams, "brands"),
     models: getIntArray(searchParams, "models"),
     province_id: getInt(searchParams, "province_id"),

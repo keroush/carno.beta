@@ -1,3 +1,5 @@
+import type { ListingCardData } from "@/types/listingCard";
+
 export interface CarModelOption {
   id: number;
   name: string;
@@ -50,7 +52,7 @@ export interface CodedOption<Value extends string = string> {
 
 export type SearchUsageType = "zero" | "used" | "pre_sale";
 export type SearchSaleType = "cash" | "negotiable";
-export type SortOptionValue = "newest" | "price_asc" | "price_desc" | "mileage_asc" | "year_desc";
+export type SortOptionValue = "newest" | "most_viewed" | "price_asc" | "price_desc" | "mileage_asc" | "year_desc";
 
 /**
  * GET /api/search/filters. Confirmed (not inferred) shape per the search API
@@ -72,23 +74,7 @@ export interface SearchFiltersResponse {
   sort_options: CodedOption<SortOptionValue>[];
 }
 
-/** Shared ListingCardResource shape — used by search/listings, search/hero, and the landing page's ad sections. */
-export interface SearchListingCard {
-  id: number;
-  /** Null for old listings created before slugs existed — fall back to `id` for links in that case. */
-  slug: string | null;
-  title: string;
-  year: number;
-  price: number;
-  usage_type: SearchUsageType | string;
-  usage_type_label: string;
-  mileage: number | null;
-  city: string;
-  cover_image: string;
-  /** Only accurate when the request carried a valid Authorization header; false for guests. */
-  is_saved: boolean;
-  created_at: string;
-}
+export type SearchListingCard = ListingCardData;
 
 export interface SearchListingsMeta {
   current_page: number;
@@ -114,6 +100,8 @@ export interface SearchListingsResponse {
 
 /** Query params accepted by GET /api/search/listings — all optional. */
 export interface SearchListingsQuery {
+  q?: string;
+  tier?: "economic" | "luxury";
   brands?: number[];
   models?: number[];
   province_id?: number;

@@ -9,25 +9,25 @@ import {
   PickupIcon,
   VanIcon,
 } from "@/components/BodyTypeIcons";
+import type { BodyTypeSummary } from "@/types/landing";
 
-const bodyTypes = [
-  { id: "van", label: "ون", Icon: VanIcon },
-  { id: "convertible", label: "کروک", Icon: ConvertibleIcon },
-  { id: "coupe", label: "کوپه", Icon: CoupeIcon },
-  { id: "pickup", label: "وانت", Icon: PickupIcon },
-  { id: "crossover", label: "کراس‌اوور", Icon: CrossoverIcon },
-  { id: "sedan", label: "سدان", Icon: CoupeIcon },
-  { id: "hatchback", label: "هاچبک", Icon: CrossoverIcon },
-  { id: "suv", label: "شاسی‌بلند", Icon: CrossoverIcon },
-] as const;
-
-type BodyType = (typeof bodyTypes)[number];
+const ICONS: Record<string, typeof CoupeIcon> = {
+  van: VanIcon,
+  convertible: ConvertibleIcon,
+  coupe: CoupeIcon,
+  pickup: PickupIcon,
+  crossover: CrossoverIcon,
+  sedan: CoupeIcon,
+  hatchback: CrossoverIcon,
+  suv: CrossoverIcon,
+};
 
 /** Same card language as «برندهای محبوب»: white rounded card, tinted tile, bold small label. */
-function BodyTypeCard({ id, label, Icon }: BodyType) {
+function BodyTypeCard({ id, name, slug }: BodyTypeSummary) {
+  const Icon = ICONS[slug] ?? CoupeIcon;
   return (
     <Link
-      href={`/listings?bodyType=${id}`}
+      href={`/listings?body_types[]=${id}`}
       draggable={false}
       className="shadow-bento group flex h-full cursor-pointer flex-col items-center justify-center rounded-2xl border border-transparent bg-white p-3 transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:border-orange/10 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06),0_0_0_1px_rgba(255,159,67,0.10)]"
     >
@@ -35,7 +35,7 @@ function BodyTypeCard({ id, label, Icon }: BodyType) {
         <Icon className="h-auto w-4/5 max-w-[76px]" />
       </span>
       <span className="text-center text-xs font-bold leading-4 text-stone-700 transition-colors group-hover:text-orange">
-        {label}
+        {name}
       </span>
     </Link>
   );
@@ -63,7 +63,7 @@ function Arrow({ direction, onClick, disabled }: { direction: "prev" | "next"; o
   );
 }
 
-function BodyTypeCarousel() {
+function BodyTypeCarousel({ bodyTypes }: { bodyTypes: BodyTypeSummary[] }) {
   const { trackProps, canGoPrev, canGoNext, stepBy } = useDragCarousel({ slideCount: bodyTypes.length });
   const scrollable = canGoPrev || canGoNext;
 
@@ -88,7 +88,7 @@ function BodyTypeCarousel() {
   );
 }
 
-export function BodyTypeSwiper() {
+export function BodyTypeSwiper({ bodyTypes }: { bodyTypes: BodyTypeSummary[] }) {
   return (
     <>
       {/* Phones and tablets: no swiping — everything is visible, 3 per row (4 from sm). */}
@@ -100,7 +100,7 @@ export function BodyTypeSwiper() {
 
       {/* Desktop: the swiper stays (new body types can be added later), sized so all fit today. */}
       <div className="hidden lg:block">
-        <BodyTypeCarousel />
+        <BodyTypeCarousel bodyTypes={bodyTypes} />
       </div>
     </>
   );

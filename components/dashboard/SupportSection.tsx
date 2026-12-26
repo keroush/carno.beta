@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ApiError } from "@/lib/apiError";
+import { getContactInfo } from "@/lib/landingApi";
+import { toPersianDigits } from "@/lib/persianNumber";
 import { getSupportTicketDetail, getSupportTickets } from "@/lib/userPanelApi";
 import { TicketList } from "@/components/dashboard/support/TicketList";
 import { NewTicketForm } from "@/components/dashboard/support/NewTicketForm";
@@ -7,7 +9,6 @@ import { TicketThread } from "@/components/dashboard/support/TicketThread";
 import { Pagination } from "@/components/dashboard/Pagination";
 
 const contactChannels = [
-  { label: "تلفن پشتیبانی", value: "۰۲۱-۴۵۶۷۸۹۰۰", dir: "ltr" as const },
   { label: "ایمیل", value: "support@karno.ir", dir: "ltr" as const },
   { label: "ساعات پاسخگویی", value: "همه روزه، ۹ صبح تا ۹ شب" },
 ];
@@ -43,7 +44,10 @@ export async function SupportSection({ token, ticketId, isNewTicket, page }: Sup
     return <NewTicketForm />;
   }
 
-  const result = await getSupportTickets(token, page);
+  const [result, contact] = await Promise.all([getSupportTickets(token, page), getContactInfo()]);
+  const channels = contact?.phone
+    ? [{ label: "تلفن پشتیبانی", value: toPersianDigits(contact.phone), dir: "ltr" as const }, ...contactChannels]
+    : contactChannels;
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -64,7 +68,7 @@ export async function SupportSection({ token, ticketId, isNewTicket, page }: Sup
       <div className="shadow-card order-1 h-fit rounded-[20px] border border-transparent bg-white p-6 lg:order-2">
         <h2 className="mb-4 text-sm font-bold text-stone-800">راه‌های ارتباطی</h2>
         <ul className="space-y-4">
-          {contactChannels.map((channel) => (
+          {channels.map((channel) => (
             <li key={channel.label}>
               <p className="text-[11px] text-stone-400">{channel.label}</p>
               <p className="text-sm font-semibold text-stone-700" dir={channel.dir}>

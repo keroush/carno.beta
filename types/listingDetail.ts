@@ -1,3 +1,5 @@
+import type { ListingCardData } from "@/types/listingCard";
+
 export interface ListingImageDetail {
   id: number;
   path: string;
@@ -38,7 +40,7 @@ export interface ListingSpec {
   fuel_type: string | null;
   power_hp: number | null;
   torque_nm: number | null;
-  acceleration_sec: number | null;
+  acceleration_sec: number | string | null;
   top_speed_kmh: number | null;
   fuel_consumption: string | null;
   body_type: string | null;
@@ -51,7 +53,7 @@ export interface ListingSpec {
   fuel_tank_l: number | null;
   tire_front: string | null;
   tire_rear: string | null;
-  extra_features: string | null;
+  extra_features: string[] | string | null;
 }
 
 export interface ListingDetail {
@@ -60,7 +62,7 @@ export interface ListingDetail {
   slug: string | null;
   title: string;
   year: number;
-  price: number;
+  price: number | null;
   sale_type: "cash" | "negotiable" | string;
   sale_type_label: string;
   is_exchange: boolean;
@@ -71,6 +73,7 @@ export interface ListingDetail {
   description: string | null;
   status: "active" | "sold" | string;
   status_label: string;
+  is_sold: boolean;
   created_at: string;
 
   brand: BrandRef;
@@ -95,20 +98,7 @@ export interface ListingDetail {
   is_saved: boolean;
 }
 
-export interface RelatedListingSummary {
-  id: number;
-  slug: string | null;
-  title: string;
-  year: number;
-  price: number;
-  usage_type: string;
-  usage_type_label: string;
-  mileage: number | null;
-  city: string;
-  cover_image: string;
-  is_saved: boolean;
-  created_at: string;
-}
+export type RelatedListingSummary = ListingCardData;
 
 export interface ListingDetailResponse {
   listing: ListingDetail;

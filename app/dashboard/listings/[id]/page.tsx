@@ -125,7 +125,7 @@ export default async function MyListingDetailPage({ params }: MyListingDetailPag
 
               <div className="flex items-center justify-between border-t border-stone-50 pt-4">
                 <span className="text-2xl font-black text-orange">
-                  {listing.sale_type === "negotiable" ? "توافقی" : formatPriceToman(listing.price)}
+                  {listing.sale_type === "negotiable" || listing.price === null ? "توافقی" : formatPriceToman(listing.price)}
                 </span>
                 <span className="text-xs text-stone-400">{listing.sale_type_label}</span>
               </div>

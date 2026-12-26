@@ -1,13 +1,22 @@
-import { getAdsByCategory } from "@/data/listings";
+import { getSuggestedListings } from "@/lib/landingApi";
+import type { SuggestedTab } from "@/types/landing";
 import { FeaturedAdsCarousel } from "@/components/FeaturedAdsCarousel";
-import type { AdCategoryTab, CarListing } from "@/types/listing";
+import type { AdCategoryTab } from "@/types/listing";
+import type { ListingCardData } from "@/types/listingCard";
 
 const tabs: AdCategoryTab[] = ["new", "popular", "economy", "luxury"];
 
-export async function FeaturedAdsSection() {
-  const results = await Promise.all(tabs.map((tab) => getAdsByCategory(tab)));
+const API_TAB: Record<AdCategoryTab, SuggestedTab> = {
+  new: "newest",
+  popular: "most_viewed",
+  economy: "economic",
+  luxury: "luxury",
+};
 
-  const adsByTab = tabs.reduce<Record<AdCategoryTab, CarListing[]>>(
+export async function FeaturedAdsSection() {
+  const results = await Promise.all(tabs.map((tab) => getSuggestedListings(API_TAB[tab])));
+
+  const adsByTab = tabs.reduce<Record<AdCategoryTab, ListingCardData[]>>(
     (acc, tab, index) => {
       acc[tab] = results[index] ?? [];
       return acc;

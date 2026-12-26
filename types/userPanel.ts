@@ -26,12 +26,12 @@ export interface MyListingSummary {
   slug: string;
   title: string;
   year: number;
-  price: number;
+  price: number | null;
   status: string;
   status_label: string;
   current_step: number;
   city: string;
-  cover_image: string;
+  cover_image: string | null;
   views_count: number;
   expires_at: string | null;
   created_at: string;
@@ -41,9 +41,9 @@ export interface SavedListingRef {
   id: number;
   title: string;
   year: number;
-  price: number;
+  price: number | null;
   city: string;
-  cover_image: string;
+  cover_image: string | null;
   status: string;
 }
 

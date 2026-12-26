@@ -1,6 +1,10 @@
 import { BodyTypeSwiper } from "@/components/BodyTypeSwiper";
+import { getBodyTypes } from "@/lib/landingApi";
 
-export function BodyTypeSection() {
+export async function BodyTypeSection() {
+  const bodyTypes = await getBodyTypes();
+  if (bodyTypes.length === 0) return null;
+
   return (
     <section className="py-8 bg-white/80">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -13,7 +17,7 @@ export function BodyTypeSection() {
           </p>
         </div>
 
-        <BodyTypeSwiper />
+        <BodyTypeSwiper bodyTypes={bodyTypes} />
       </div>
     </section>
   );

@@ -124,7 +124,11 @@ export default async function ListingDetailPage({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
             {/* Main content */}
             <div className="space-y-6">
-              <ListingGallery images={listing.images} title={listing.title} />
+              <ListingGallery
+                images={listing.images}
+                title={listing.title}
+                soldLabel={listing.is_sold ? listing.status_label : undefined}
+              />
 
               <div className="shadow-card rounded-[20px] border border-transparent bg-white p-6">
                 <div className="mb-3 flex items-start justify-between gap-3">
@@ -140,7 +144,7 @@ export default async function ListingDetailPage({
                           قابل معاوضه
                         </span>
                       )}
-                      {listing.status === "sold" && (
+                      {listing.is_sold && (
                         <span className="rounded-full bg-stone-700 px-3 py-1 text-[11px] font-bold text-white">
                           {listing.status_label}
                         </span>
@@ -188,7 +192,7 @@ export default async function ListingDetailPage({
 
                 <div className="flex items-center justify-between border-t border-stone-50 pt-4">
                   <span className="text-2xl font-black text-orange">
-                    {listing.sale_type === "negotiable"
+                    {listing.sale_type === "negotiable" || listing.price === null
                       ? "توافقی"
                       : formatPriceToman(listing.price)}
                   </span>

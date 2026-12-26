@@ -1,4 +1,4 @@
-import { getLatestListings } from "@/data/listings";
+import { getLatestListings } from "@/lib/landingApi";
 import { ListingsCarousel } from "@/components/ListingsCarousel";
 
 export async function ListingsData() {

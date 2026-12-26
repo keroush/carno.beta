@@ -7,7 +7,6 @@ import { RelatedListingCard } from "@/components/listing-detail/RelatedListingCa
 import { Pagination } from "@/components/dashboard/Pagination";
 import {
   getSearchFilters,
-  getSearchHero,
   getSearchListings,
 } from "@/lib/searchApi";
 import { normalizeSearchFiltersResponse } from "@/lib/normalizeSearchFilters";
@@ -52,7 +51,11 @@ export default async function ListingsPage({
   const q = typeof params.q === "string" ? params.q.trim() : "";
   const page = toInt(params.page) ?? 1;
 
+  const tier = params.tier === "economic" || params.tier === "luxury" ? params.tier : undefined;
+
   const query: SearchListingsQuery = {
+    q: q.length >= 2 ? q : undefined,
+    tier,
     brands: toIntArray(params["brands[]"]),
     models: toIntArray(params["models[]"]),
     province_id: toInt(params.province_id),
@@ -81,28 +84,19 @@ export default async function ListingsPage({
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
-  // search/listings doesn't support a free-text `q` param yet (per the doc) —
-  // when the hero search bar sends one, use search/hero instead so the query
-  // still does something useful rather than being silently dropped.
-  const hasStructuredFilters =
-    (query.brands?.length ?? 0) > 0 ||
-    (query.models?.length ?? 0) > 0 ||
-    query.province_id !== undefined ||
-    query.city_id !== undefined ||
-    (query.usage_type?.length ?? 0) > 0 ||
-    query.price_min !== undefined ||
-    query.price_max !== undefined ||
-    query.year_min !== undefined ||
-    query.year_max !== undefined ||
-    query.mileage_max !== undefined ||
-    (query.colors?.length ?? 0) > 0 ||
-    (query.fuel_types?.length ?? 0) > 0 ||
-    (query.body_types?.length ?? 0) > 0;
+  const results = await getSearchListings(query, token);
 
-  const results =
-    q.length >= 2 && !hasStructuredFilters
-      ? await getSearchHero(q, page, 20, token)
-      : await getSearchListings(query, token);
+  // Page links must carry every active filter, not just the keyword.
+  const keep = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (key !== "page") toArray(value).forEach((item) => keep.append(key, item));
+  });
+  const basePath = `/listings${keep.size > 0 ? `?${keep.toString()}` : ""}`;
+  const heading = q
+    ? `نتایج جستجو برای «${q}»`
+    : tier
+      ? `آگهی‌های ${tier === "luxury" ? "لوکس" : "اقتصادی"}`
+      : "همه آگهی‌ها";
 
   return (
     <>
@@ -111,7 +105,7 @@ export default async function ListingsPage({
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-8">
             <h1 className="mb-1 text-2xl font-black text-stone-800 sm:text-3xl">
-              {q.length > 0 ? `نتایج جستجو برای «${q}»` : "همه آگهی‌ها"}
+              {heading}
             </h1>
             <p className="text-sm text-stone-400">
               {toPersianDigits(results.meta.total)} آگهی یافت شد
@@ -119,7 +113,7 @@ export default async function ListingsPage({
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
-            <FilterSidebar filters={filters} initialQuery={query} />
+            <FilterSidebar key={basePath} filters={filters} initialQuery={query} />
 
             <div>
               {results.data.length === 0 ? (
@@ -139,7 +133,7 @@ export default async function ListingsPage({
                   current_page: results.meta.current_page,
                   last_page: results.meta.last_page,
                 }}
-                basePath={`/listings${q ? `?q=${encodeURIComponent(q)}` : ""}`}
+                basePath={basePath}
               />
             </div>
           </div>

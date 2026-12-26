@@ -3,10 +3,10 @@
 import { ListingCard } from "@/components/ListingCard";
 import { ShowAllCard } from "@/components/ShowAllCard";
 import { useDragCarousel } from "@/components/useDragCarousel";
-import type { CarListing } from "@/types/listing";
+import type { ListingCardData } from "@/types/listingCard";
 
 interface ListingsCarouselProps {
-  listings: CarListing[];
+  listings: ListingCardData[];
   showAllHref: string;
 }
 

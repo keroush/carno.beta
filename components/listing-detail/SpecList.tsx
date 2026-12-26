@@ -28,7 +28,7 @@ function buildSpecRows(spec: ListingSpec): SpecRow[] {
     spec.fuel_tank_l !== null ? { label: "حجم باک سوخت", value: `${toPersianDigits(spec.fuel_tank_l)} لیتر` } : null,
     spec.tire_front ? { label: "لاستیک جلو", value: spec.tire_front } : null,
     spec.tire_rear ? { label: "لاستیک عقب", value: spec.tire_rear } : null,
-    spec.extra_features ? { label: "امکانات اضافه", value: spec.extra_features } : null,
+    spec.extra_features?.length ? { label: "امکانات اضافه", value: [spec.extra_features].flat().join("، ") } : null,
   ];
   return rows.filter((row): row is SpecRow => row !== null);
 }

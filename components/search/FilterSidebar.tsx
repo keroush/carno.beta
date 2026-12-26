@@ -170,6 +170,8 @@ export function FilterSidebar({ filters, initialQuery }: FilterSidebarProps) {
   function navigateWithFilters(overrides: Partial<FilterState>) {
     const state = { ...currentState(), ...overrides };
     const params = new URLSearchParams();
+    if (initialQuery.q) params.set("q", initialQuery.q);
+    if (initialQuery.tier) params.set("tier", initialQuery.tier);
     state.brandIds.forEach((id) => params.append("brands[]", String(id)));
     state.modelIds.forEach((id) => params.append("models[]", String(id)));
     if (state.provinceId) params.set("province_id", String(state.provinceId));

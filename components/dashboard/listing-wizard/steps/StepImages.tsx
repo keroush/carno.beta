@@ -1,5 +1,6 @@
 "use client";
 
+import { mediaUrl } from "@/lib/media";
 import { useRef, useState } from "react";
 import { wizardApi, WizardApiError } from "@/lib/listingWizardClient";
 import { WizardStepShell } from "@/components/dashboard/listing-wizard/WizardStepShell";
@@ -72,7 +73,7 @@ export function StepImages({ draftId, images, onImagesChange, onContinue, onBack
         {images.map((image) => (
           <div key={image.id} className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image.path} alt="تصویر آگهی" className="h-full w-full object-cover" />
+            <img src={mediaUrl(image.path)} alt="تصویر آگهی" className="h-full w-full object-cover" />
             <button
               type="button"
               onClick={() => handleDelete(image.id)}

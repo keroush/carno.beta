@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarIcon, EyeIcon, PinIcon } from "@/components/CardMetaIcons";
-import { formatPriceToman, formatRelativeTime, toPersianDigits } from "@/lib/persianNumber";
+import { priceText, formatRelativeTime, toPersianDigits } from "@/lib/persianNumber";
+import { mediaUrl } from "@/lib/media";
 import type { MyAdApiStatus, MyListingSummary } from "@/types/userPanel";
 
 const STATUS_BADGE_CLASS: Record<string, string> = {
@@ -20,7 +21,7 @@ export function MyAdCard({ listing, tab }: { listing: MyListingSummary; tab: MyA
     <div className="shadow-card flex flex-col overflow-hidden rounded-[20px] border border-transparent bg-white transition-all duration-300 hover:border-orange/10 sm:flex-row">
       <div className="relative h-40 w-full flex-shrink-0 overflow-hidden bg-stone-100 sm:h-auto sm:w-44">
         {listing.cover_image ? (
-          <Image src={listing.cover_image} alt={listing.title} fill sizes="(min-width: 640px) 176px, 100vw" className="object-cover" />
+          <Image src={mediaUrl(listing.cover_image)} alt={listing.title} fill sizes="(min-width: 640px) 176px, 100vw" className="object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center text-xs text-stone-300">بدون تصویر</div>
         )}
@@ -32,8 +33,8 @@ export function MyAdCard({ listing, tab }: { listing: MyListingSummary; tab: MyA
         <div>
           <div className="mb-1.5 flex items-start justify-between gap-2">
             <h3 className="text-sm font-bold text-stone-800 sm:text-base">{listing.title}</h3>
-            {!isIncomplete && listing.price > 0 && (
-              <span className="whitespace-nowrap text-sm font-black text-orange">{formatPriceToman(listing.price)}</span>
+            {!isIncomplete && (listing.price ?? 0) > 0 && (
+              <span className="whitespace-nowrap text-sm font-black text-orange">{priceText(listing.price)}</span>
             )}
           </div>
           <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-stone-400">
